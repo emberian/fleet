@@ -1,6 +1,6 @@
 # What a successful operation proves in Fleet
 
-The December 16 study examined runtime source at `887ae3e`. Five small Linux experiments below exercise the points where one component's output becomes the next component's authority. They are failing contract tests. The host and executor fixtures do not start real agents or remote jobs.
+The December 16 study examined runtime source at `887ae3e`. Five groups of Linux experiments below exercise the points where one component's output becomes the next component's authority. They are failing contract tests. The host and executor fixtures do not start real agents or remote jobs.
 
 ## Starting a seat
 
@@ -44,7 +44,7 @@ Keep the original timestamp for display and compare normalized instants when sel
 
 ## Running the witnesses
 
-Use a disposable Linux checkout at the runtime revision with these probe files available. The commands add test modules to that copy only. Each test failed at its final assertion during the study. Run individually from the repository root.
+Use a disposable Linux checkout at the runtime revision with these probe files available. The commands add test modules to that copy only. The [Fab rollback study](DISPATCH.md) includes a passing control alongside the failing assertions. Run individually from the repository root.
 
 ```sh
 git apply docs/architecture/probes/identity-unknown-start.patch
