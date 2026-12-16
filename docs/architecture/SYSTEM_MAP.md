@@ -14,7 +14,7 @@ The companion [refactoring ledger](REFACTORING.md) records candidates, constrain
 
 ## Corrections from tracing actual operations
 
-[Four failing contract tests](FAILURE_PATHS.md) qualify several statements below. A fresh process walk can still produce Unknown and allow a resume. Fab can invoke execution after a rejected Running commit. A delivered approval becomes invisible to the goal reader. Exact candidate ancestry is a requirement to examine per landing driver, since one bridge can reconcile by tree alone. The remainder of this document describes the initial source survey.
+[Five failing contract tests](FAILURE_PATHS.md) qualify several statements below. A fresh process walk can still produce Unknown and allow a resume. Fab can invoke execution after a rejected Running commit. A delivered approval becomes invisible to the goal reader. Exact candidate ancestry is a requirement to examine per landing driver, since one bridge can reconcile by tree alone. The remainder of this document describes the initial source survey.
 
 ## 1. Boundaries that actually exist
 

@@ -9,7 +9,7 @@
                      )
                      .unwrap();
                  } else {
-@@ -3798,7 +3798,8 @@
+@@ -3798,6 +3798,7 @@
          // 2. Older child triggers backward expansion past the lagging attachment and finds its stop!
          assert!(c.notified(&parent, "old1", Some("2026-12-13T10:25:00Z"), &k));
          // 3.
@@ -18,4 +18,3 @@
 +        assert!(c.notified(&parent,"dual1",Some("2026-12-13T11:59:50Z"),&k),"newer fractional stop incorrectly treated as older");
          let _ = fs::remove_dir_all(&root);
      }
-
