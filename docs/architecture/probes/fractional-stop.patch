@@ -1,0 +1,21 @@
+--- a/rust/crates/fleetd-planner/src/census.rs
++++ b/rust/crates/fleetd-planner/src/census.rs
+@@ -3780,7 +3780,7 @@
+                     writeln!(
+                         f,
+                         "{}",
+-                        json!({"type": "user", "timestamp": "2026-12-13T11:59:50Z", "message": {"content": format!("{NOTE}<task-id>dual1</task-id><status>completed</status>")}})
++                        json!({"type": "user", "timestamp": "2026-12-13T11:59:50.5Z", "message": {"content": format!("{NOTE}<task-id>dual1</task-id><status>completed</status>")}})
+                     )
+                     .unwrap();
+                 } else {
+@@ -3798,7 +3798,8 @@
+         // 2. Older child triggers backward expansion past the lagging attachment and finds its stop!
+         assert!(c.notified(&parent, "old1", Some("2026-12-13T10:25:00Z"), &k));
+         // 3.
+-        assert_eq!(c.stop_ts(&parent, "dual1", &k).as_deref(), Some("2026-12-13T11:59:50Z"));
++        assert_eq!(c.stop_ts(&parent, "dual1", &k).as_deref(), Some("2026-12-13T11:59:50.5Z"));
++        assert!(c.notified(&parent,"dual1",Some("2026-12-13T11:59:50Z"),&k),"newer fractional stop incorrectly treated as older");
+         let _ = fs::remove_dir_all(&root);
+     }
+

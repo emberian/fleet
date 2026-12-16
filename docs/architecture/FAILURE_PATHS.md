@@ -1,6 +1,6 @@
 # What a successful operation proves in Fleet
 
-The December 16 study examined runtime source at `887ae3e`. Four small Linux experiments below exercise the points where one component's output becomes the next component's authority. They are failing contract tests. The host and executor fixtures do not start real agents or remote jobs.
+The December 16 study examined runtime source at `887ae3e`. Five small Linux experiments below exercise the points where one component's output becomes the next component's authority. They are failing contract tests. The host and executor fixtures do not start real agents or remote jobs.
 
 ## Starting a seat
 
@@ -36,12 +36,20 @@ The bridge test creates sibling commits with identical trees in Git, seeds a Pre
 
 Tree equality is sufficient for some reuse decisions. A statement that a particular reviewed commit landed needs an ancestry witness. Return separate outcomes for those facts. Also distinguish approval of the check catalog from signed participant consent. The examined Fab LAND job insertion writes a placeholder agreement reference. The walkthrough already landed a configured test-gated change without a meld. Determine the required review mode before treating a participant signature as a universal admission condition.
 
+## Stop times use two orderings
+
+The SubQ observation review found that the planner uses parsed instants to bound a history scan and string comparison in [Census::notified](../../rust/crates/fleetd-planner/src/census.rs). A fractional second sorts before the trailing Z of the same whole second. The existing backward-scan fixture still found the exact stop at 11:59:50.5Z, yet notified returned false against 11:59:50Z. The parser and storage fixtures were unchanged.
+
+Keep the original timestamp for display and compare normalized instants when selecting the latest stop and testing the cutoff. Test mixed offsets and precision, invalid timestamps, and ties across history chunks. The effect on actual agent counts depends on which timestamp formats the harness produces.
+
 ## Running the witnesses
 
 Use a disposable Linux checkout at the runtime revision with these probe files available. The commands add test modules to that copy only. Each test failed at its final assertion during the study. Run individually from the repository root.
 
 ```sh
 git apply docs/architecture/probes/identity-unknown-start.patch
+git apply docs/architecture/probes/fractional-stop.patch
+(cd rust && cargo test --locked -p fleetd-planner --lib follow_stops_expands_backward)
 cat docs/architecture/probes/launch-after-failed-commit.rs >> rust/crates/fleetd-fab/src/engine.rs
 cat docs/architecture/probes/goal-delivery-probe.rs >> rust/crates/fleetd-tasks/src/goalcriteria.rs
 cat docs/architecture/probes/same-tree-reconciliation.rs >> rust/crates/fleetd-gates/src/bridge.rs
