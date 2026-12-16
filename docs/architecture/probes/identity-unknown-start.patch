@@ -1,0 +1,25 @@
+--- a/rust/crates/fleetd-seats/src/duty/mod.rs
++++ b/rust/crates/fleetd-seats/src/duty/mod.rs
+@@ -1514,5 +1514,22 @@
+     fn index(events: &[String], want: &str) -> Option<usize> {
+         events.iter().position(|e| e.starts_with(want))
++    }
++
++    #[test]
++    fn archaeology_resume_refuses_incomplete_census_before_starting() {
++        let env = Env::new("archaeology-unknown-start", "", false, true, json!({}));
++        // Positive control: a fully read census sees the existing process and refuses.
++        let (rc, text) = env.seat(&["resume", "me", "--no-first-turn"]);
++        assert_ne!(rc, 0, "{text}");
++        assert!(text.contains("already live"), "{text}");
++        assert!(!env.events().iter().any(|e| e.starts_with("start")));
++        // The same process still exists. An unclassified process makes the census incomplete.
++        env.census.lock().unwrap().unclassified.push(999);
++        let record = env.duty.register().get_map("me").unwrap().unwrap();
++        assert_eq!(crate::wake::relaunch::process_gone("me", &record, &env.census.lock().unwrap(), &env.duty.proc_root), crate::wake::relaunch::ProcessGone::Unknown);
++        let (rc, text) = env.seat(&["resume", "me", "--no-first-turn"]);
++        assert!(!env.events().iter().any(|e| e.starts_with("start")), "incomplete census started a second pane: rc={rc}, {text}, {:?}", env.events());
++        assert_ne!(rc, 0, "unknown liveness must refuse: {text}");
+     }
+
+     // The hub-drain drill resumes a stopped seat from a different project's checkout.
