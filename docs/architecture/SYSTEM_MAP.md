@@ -1,5 +1,7 @@
 # Fleet system map and recovered constraints
 
+> **0.1.1 checkout** — These findings and measurements refer to the earlier source. The runtime here matches upstream v0.1.1 (3d5defe). Both patch fixtures pass git apply --check on that release. The fractional timestamp fixture has updated context. The experiments have not yet been rerun on 0.1.1. Upstream now uses a bounded worker pool for both web listeners and conditions the Fab unit on an existing state directory.
+
 Source archaeology, 2026-12-16, based on `887ae3e7101efbc6910b1019d87e8103a386cd17`.
 
 This map follows four overlapping investigations: identity/continuity, effects/persistence, representations, and runtime/observation. Findings were cross-checked against callers and consumers. Two small conformance failures were reproduced in an isolated Linux copy. This is a map of the examined architecture, not a claim of exhaustive behavioral coverage.

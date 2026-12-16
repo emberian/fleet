@@ -1,6 +1,6 @@
 --- a/rust/crates/fleetd-planner/src/census.rs
 +++ b/rust/crates/fleetd-planner/src/census.rs
-@@ -3780,7 +3780,7 @@
+@@ -3960,7 +3960,7 @@
                      writeln!(
                          f,
                          "{}",
@@ -9,10 +9,10 @@
                      )
                      .unwrap();
                  } else {
-@@ -3798,6 +3798,7 @@
-         // 2. Older child triggers backward expansion past the lagging attachment and finds its stop!
+@@ -3978,6 +3978,7 @@
+         // 2. Older child (`old1`, since 10:25Z) triggers backward expansion past the lagging attachment and finds its stop!
          assert!(c.notified(&parent, "old1", Some("2026-12-13T10:25:00Z"), &k));
-         // 3.
+         // 3. Backward expansion must NOT have overwritten dual1's newer 11:59:50Z stop with the older 10:30Z stop.
 -        assert_eq!(c.stop_ts(&parent, "dual1", &k).as_deref(), Some("2026-12-13T11:59:50Z"));
 +        assert_eq!(c.stop_ts(&parent, "dual1", &k).as_deref(), Some("2026-12-13T11:59:50.5Z"));
 +        assert!(c.notified(&parent,"dual1",Some("2026-12-13T11:59:50Z"),&k),"newer fractional stop incorrectly treated as older");
