@@ -102,6 +102,8 @@ The editable registers are [client and staging](client.tsv), [execution, gates a
 
 ## Development order
 
+See the [implementation campaign](IMPLEMENTATION.md) for the first product demo, code changes, parallel assignments and integration tests.
+
 The [change list](changes.tsv) assigns every row once. Its columns are stage, package, decision IDs, prerequisite packages and acceptance intent. A package is a coordination boundary. Ship individual fixes separately with regression tests. These are suggested engineering priorities, not claims of completed work.
 
 1. **Contain incorrect effects on the current release.** Start Preview at the daemon because installed clients already send the wrong flag. Refuse locally on old peers. In parallel fix Launch, Resume and Publication using [the Linux probes](../probes/README.md). Keep any failed recovery visibly pending. Each fix should be backportable without a data migration.
