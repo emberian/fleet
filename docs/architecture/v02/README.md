@@ -2,6 +2,8 @@
 
 **Proposed release promise** — A person and several native agents can carry work across projects, interruptions and upgrades. They can see which work is theirs, whether an action actually happened, what remains unknown, and which evidence permits a retry. A fresh single-user Linux installation is the first target. The same release must preserve existing work on upgrade.
 
+**[Download the interactive map](https://raw.githubusercontent.com/emberian/fleet/study/system-archaeology-v0.1.1/docs/architecture/v02/fleet-map.html)** and open the saved HTML in a browser. This offline snapshot includes excerpts from the 0.1.1 source.
+
 Use [the overview](system.tsv), [21 journeys](journeys.tsv) and [18 change packages](changes.tsv) together. The offline explorer joins them to the decisions, real source excerpts and interface inventories. Build from the checkout root with Python 3.11+ and Git. No provider, installed Fleet or running daemon is needed.
 
 ```sh
