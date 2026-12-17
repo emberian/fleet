@@ -2,6 +2,8 @@
 
 **Fix the boundary between preview and execution before recommending this release.** The published Linux client submitted a real job when asked for a plan. Then address dispatch and seat admission. Both can initiate work under conditions that other parts of Fleet interpret as evidence the work never started.
 
+The [cross-system review](CODEX_REVIEW.md) adds a released-binary comparison, traces the land preview path and identifies which duplicated decisions can be removed safely.
+
 The reviewed runtime is `3d5defe`. Sixty earlier model reports were hypotheses about `887ae3e`. Their saved source lists include 114 of 1,510 Rust, Go and TypeScript files in rust/crates, go and rules, or 7,889,874 of 39,571,405 bytes, plus scripts/install. None of the 408 Go files at that revision were supplied. Of the 114 paths, 112 changed bytes and one disappeared in 0.1.1. File inclusion measures what a reviewer could see. It establishes neither reachability nor behavioral coverage.
 
 ## 1. A plan can run the job
