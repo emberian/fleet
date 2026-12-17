@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet · System map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#182e2d;font:15px/1.5 system-ui}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1480px;margin:auto}
+aside{padding:26px 14px;background:#133432;color:#e6f1ea;min-height:100vh}
+b{font-weight:650}aside>b{display:block;font-size:26px;padding:0 12px 22px}
+button,input,select{font:inherit;border:1px solid #cfdbd5;border-radius:6px;background:white;color:inherit;padding:8px 12px;cursor:pointer}
+button:hover,button:focus-visible{background:#ceeadd;color:#123834}nav button{width:100%;display:flex;justify-content:space-between;font-size:14px;color:inherit;background:none;border:0}
+nav .active{background:#275754;color:#bcffcf}nav small{font:12px/21px monospace}
+label,h4,aside span{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#526d68}
+aside span{display:block;padding:20px 12px 7px;color:#98bab2}
+section{padding:36px clamp(16px,4vw,58px)}h1{font-size:34px;line-height:1.15;letter-spacing:-.04em;margin:6px 0 10px}p{margin:5px 0 14px;max-width:80ch}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:24px 0 15px}input{flex:1;min-width:150px;cursor:text}
+article{background:white;border:1px solid #d7dfd8;border-radius:10px;padding:20px 24px;margin:12px 0;overflow-wrap:anywhere}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:5px 0 12px}h4{margin:12px 0 4px}
+.flow{color:#19675d;font-weight:550;margin-bottom:10px}.tag{padding:4px 8px;margin:3px 6px 3px 0;font-size:13px;background:#eef6f1;border-color:#d7e6df}
+details{font-size:13px;color:#48605b;margin-top:12px}summary{cursor:pointer}code{display:block;margin:4px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wrap{overflow:auto}
+table{border-collapse:collapse;background:white;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;border:1px solid #dae1da;vertical-align:top;overflow-wrap:anywhere;min-width:95px}th{background:#e9eee6}
+@media(max-width:760px){main,.split{display:block}aside{min-height:0;padding:10px}aside>b{font-size:19px;padding:0 8px 6px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;gap:7px;width:auto}aside span{display:none}section{padding-top:18px}article{padding:14px}h1{font-size:27px}td{min-width:138px}}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:14px 0}
+.path b{position:relative;color:#145451;background:#e7f3ec;border-radius:5px;padding:10px 12px;font-size:14px}
+.path b+ b:before{position:absolute;left:-17px;content:"→";color:#50867a}
+@media(max-width:880px){.path{display:flex;flex-wrap:wrap}.path b{flex:auto}.path b+b:before{content:""}}
+pre{overflow:auto;background:#f3f6f4;padding:14px;color:#193b39;font-size:12px}details details{margin:6px 0 0 12px;font-family:monospace}
+</style>
+<main><aside><b>Fleet <small> / 0.2</small></b><nav></nav></aside>
+<section><label>0.1.1 source study &nbsp; / &nbsp; 0.2 proposal</label><h1></h1><p id="intro"></p>
+<header><input type="search" placeholder="Filter this view…" aria-label="Search current view"><select aria-label="Filter category"></select><button id="clear">Clear</button><small id="count" aria-live="polite"></small></header>
+<div id="results"></div></section></main>
+<script>
+const excerpts=/*EXCERPTS*/;
+const data=/*DATA*/;
+const specs={
+System:['How Fleet fits together','Eight views of the workshop. Arrows show how evidence moves between responsibilities. Open a journey to see the source, failure case and planned change.'],
+Journeys:['Follow the work','Follow a request through its owners, then open a proposed change. These are selected source traces. The checks describe what to test.'],
+Plan:['Plan for 0.2','Proposed release blockers, core changes and later investigations. Open a package to examine each decision and its source.'],
+Decisions:['Decisions and redundancies','Each record names one side of a design decision. Several can describe one underlying fault. Separate means preserve distinct behavior.'],
+Verbs:['Verb ownership','Ordered duty maps, before checking handler availability. Fleet takes precedence for shared names.','Verb|Fleet|Fab|Winner|Fleet source|Fab source'],
+'Go routes':['Client declarations','Two staging tables. Alias expansion and runtime handler promotion can change what executes.','Command|Table|Section|Declaration'],
+Socket:['Front operations','Declared route and effect. Conditional writes depend on the handler. The hook row says unavailable but server.rs:1833 routes it directly.','Operation|Duty|Service|Effect|Fields'],
+'Fab RPC':['Fab operations','Names from the main server match and the separate landing bridge list.','Operation|Dispatch'],
+Timers:['Clock registrations','Timer rows from duty5. Delete is excluded at registration, drop remains explainable. Gap does not establish a running body.','Timer|Status|Duty no.|Kind|Divergence'],
+Pages:['Console pages','The static page registry. Conditional Gen5 and separate write endpoints are outside this list.','Key|Title|Group|State|CLI hint|Reader label'],
+Settings:['Shipped settings','Fleet and Fab catalog entries. A declaration alone cannot prove an override reaches its consumer.','Catalog|Key|Type|Description'],
+'Rule files':['Staged rule files','Includes support files. Actual membership depends on descriptors, settings and event.','File|Manifest'],
+'Fab tables':['Fab storage','Schema declarations in the embedded SQL and SQLite store. An existing database may differ.','Table|Source'],
+Cargo:['Rust dependencies','Direct local dependencies declared in Cargo.toml. Callbacks and state shared through files add other edges.','Crate|Uses|Manifest'],
+Files:['Source inventory','Tracked files excluding this architecture study, plus the effective Go tree. Assembled files overlap base files and must not be added to them.','Path|Area|Bytes|Newlines']
+};
+const $=s=>document.querySelector(s);
+function add(parent,tag,text,cls=''){const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el}
+const nav=$('nav'),input=$('input'),filter=$('select'),box=$('#results');
+let view='System',limit=60;
+const buttons={};
+for(const k of Object.keys(specs)){
+if(k==='Verbs')add(nav,'span','Interfaces');
+if(k==='Settings')add(nav,'span','Implementation');
+const b=add(nav,'button',k);add(b,'small',data[k].length);buttons[k]=b;b.onclick=()=>openView(k)
+}
+function openView(k,category='',search=''){
+view=k;input.value=search;limit=60;
+for(const [name,b] of Object.entries(buttons))b.className=k===name?'active':'';
+$('h1').textContent=specs[k][0];$('#intro').textContent=specs[k][1];filter.replaceChildren();
+const choices=k==='Decisions'?[...new Set(data.Decisions.flatMap(r=>[r[3],r[7],r[1]]))]:k==='Plan'?['Blockers','Core','Later']:k==='Journeys'?data.Plan.map(r=>r[1]):[];
+filter.hidden=!choices.length;
+add(filter,'option','All categories').value='';
+for(const c of choices.sort())add(filter,'option',c);
+filter.value=category;render();window.scrollTo(0,0)
+}
+function link(parent,name,k='Decisions',category=name,query=''){
+add(parent,'button',name,'tag').onclick=()=>openView(k,category,query)
+}
+function evidence(el,refs){
+const details=add(el,'details','');add(details,'summary','Source excerpts · '+refs.length);
+for(const ref of refs){const child=add(details,'details','');add(child,'summary',ref);add(child,'pre',excerpts[ref])}
+}
+function card(r){
+const el=add(box,'article','');
+if(view==='System'){
+add(el,'h2',r[0]);const path=add(el,'div','','path');
+for(const step of r[1])add(path,'b',step);
+add(el,'p',r[2]);
+for(const title of r[3])link(el,title,'Journeys','',title)
+}else if(view==='Journeys'){
+add(el,'label',r[1].split(' ').join('  /  '));add(el,'h2',r[0]);add(el,'p',r[2],'flow');
+const pair=add(el,'div','','split');
+for(const [name,text] of [['What must hold',r[3]],['Check',r[4]]]){
+const cell=add(pair,'div','');add(cell,'h4',name);add(cell,'p',text)}
+for(const pkg of r[6].split(' '))link(el,pkg);evidence(el,r[5])
+}else if(view==='Plan'){
+add(el,'label',r[0]+' / '+r[2].split(' ').length+' decisions');add(el,'h2',r[1]);add(el,'p',r[4]);
+link(el,'Open decisions','Decisions',r[1]);link(el,'Related journeys','Journeys',r[1]);
+if(r[3]!=='none'){add(el,'h4','Depends on');for(const key of r[3].split(' '))link(el,key)}
+}else{
+add(el,'label',[r[0],r[1],r[3],r[8]].join(' / '));add(el,'h2',r[2]);add(el,'p',r[4]);
+if(r[9]){add(el,'h4','Observed on 0.1.1 · '+r[9][0]);add(el,'p',r[9][1]+' ('+r[9][2]+')','flow')}
+else add(el,'h4','Source review only');
+add(el,'h4','Proposed check');add(el,'p',r[5]);
+link(el,r[7]);link(el,'Related journeys','Journeys',r[7]);evidence(el,r[6])
+}}
+function render(){
+const words=input.value.trim().toLowerCase().split(/\s+/);
+const c=filter.value;
+const rows=data[view].filter(r=>(!c||(view==='Journeys'?r[6].split(' ').includes(c):r.includes(c)))&&words.every(w=>r.join(' ').toLowerCase().includes(w)));
+$('#count').textContent=rows.length+' results';box.replaceChildren();
+if(!rows.length){add(box,'p','No matches. Clear the filters to see all records.');return}
+if(specs[view][2]){
+const table=add(add(box,'div','','wrap'),'table','');const head=add(table,'tr','');
+for(const key of specs[view][2].split('|'))add(head,'th',key);
+for(const row of rows.slice(0,limit)){const tr=add(table,'tr','');for(const value of row)add(tr,'td',value??'')}
+}else rows.slice(0,limit).forEach(card);
+if(rows.length>limit)add(box,'button','Show more').onclick=()=>{limit+=60;render()}
+}
+input.oninput=filter.onchange=()=>{limit=60;render()};$('#clear').onclick=()=>openView(view);
+openView(view);
+</script></html>

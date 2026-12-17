@@ -1,0 +1,10 @@
+C01	Linux release	The same test plan refused with FAB_MIN_CORE_SPEED=1 and created a successful third job when unset. Its log contained review-control.	CODEX_REVIEW.md
+C02	Limited control	The undeclared-trunk trial with --ref stopped early. No destination movement was observed. The admissible --tip path remains a source finding.	DECISIONS.md
+E02	Injected store	Rejected immediate and queued commits each left 2 GiB charged. The equal-estimate control passed.	probes/README.md
+E04	Recording executor	The executor was called after Running registration failed. This fixture does not establish remote execution.	probes/README.md
+E11	Local Git	A prepared receipt and equal-tree siblings produced a result naming the absent sibling.	probes/README.md
+E19	Clock fixture	A stop half a second after the cutoff was classified as older.	probes/README.md
+F09	Passing control	A warm hit respected the lowered byte cap in 0.1.1. The older failure is retired.	probes/README.md
+P01	Pane double	Resume reached a second start with a live prior process and incomplete census.	probes/README.md
+P16	Local chat	The approval time disappeared after successful delivery of the decision.	probes/README.md
+X01	Override fixture	Two requested values remained at 10 and 300. The control setting changed to 64.	probes/README.md

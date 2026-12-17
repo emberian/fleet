@@ -1,0 +1,18 @@
+Blockers	Preview	C01 C02 E01 X02	none	Daemon refuses first, then stage clients. Leave unsupported plans unavailable until a read operation exists.
+Blockers	Launch	E02 E03 E04 E06	none	Prove failed writes prevent execution and rollback only the current attempt. Exercise restart with SQLite.
+Blockers	Resume	P01 P03 P04	none	All ordinary launches require positive absence. Retain explicit replacement and distinct vendor timing.
+Blockers	Publication	E11 F11 C06 X03	none	Require commit ancestry on replay. Document actual agreement scope and keep ambiguous retries pending.
+Blockers	Obligations	P12 P13 P16 P19 P20 P26	none	Pin live dispatch, message and decision revisions. Recover lost responses without changing the verdict.
+Blockers	Ingestion	F01 F02 F10 E19 E21	none	Fault, rotate and cold-refold histories. Compare chronology and retained inputs before publishing capacity.
+Blockers	Claims	P17 C05 E09 X01 F16 F17 F20	none	Fix unsupported success reports, listener settings, manifest identity and adoption evidence before upgrade trials.
+Core	Client	C03 C04 C07 C08 C09 C10 C11 C12 C13 C16 C17 C18	Preview Publication	Freeze staged behavior and supersession equivalence. Materialize patches. Migrate one verb at a time with compatibility aliases.
+Core	Commands	C14 C15 C19 C20 F12 F13 P24	Client	Diff offline help, handler routing and effects. Keep explicit refusals for unserved commands.
+Core	Work	P14 P18 P21 P22 P23 P25	Obligations	Use one queue binding and one Work projection. Leave legacy writers in place until a reversible migration exists.
+Core	Policy	K01 K03 K04 K05 K06 K16 K18	Claims	Publish one effective settings generation with explicit absent rules and supported opt-outs.
+Core	Evidence	E07 E12 E13 E14 E18 E22 E23 E24	Publication Ingestion	Page durable history and distinguish incomplete reads, successful tests and published tips in every view.
+Core	Observations	P02 P05 P06 P08 P09 P10 P11 E10	Resume	Share seat facts, preserve incomplete readings, and measure pane reads on idle and active rosters.
+Core	Cost	F03 F04 F09 F14 F15 E20	Ingestion	Eliminate unnecessary replay, account for retained replies and compare CPU, memory and delay under equal work.
+Later	Recall	K08 K09 K10 K11 K12 K13 K14 K15 K17	Policy	Compare actual delivery and external index use before retiring a publisher, parser or warm path.
+Later	Persistence	E05 E08 E16 E17 K02 X04	Launch Evidence	Shadow job writes and reader results, then migrate one entity family. Preserve offline diagnostics.
+Later	Retirement	E15 F05 F06 F07 F08 F18 F19 P07 P15 P27 K07 K19	Commands Observations Policy	Check external API usage and move useful tests before deleting old paths and migration readers.
+Later	Retention	F21 F22 F23	Claims	Compare inventory and reproof without deletion before sharing path and metadata logic.
